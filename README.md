@@ -630,66 +630,72 @@ typical-home medians, while the full flagged dataset suits totals such as sales
 counts and volume. A wider cutoff (3 × IQR) would flag only extreme values
 and is an option if a less strict filter is needed.
 
-## Weeks 8-10: Tableau Dashboards (in progress)
+## Weeks 8-10: Tableau Dashboards
 
-### market_analysis workbook
+### market_analysis.twbx
 
-All sheets cover January 2024 - September 2026 by month and are filterable
-by city, county, zip code, and property subtype.
+Six dashboards covering January 2024 - September 2026 by month, each
+filterable by city, county, zip code, and property subtype.
 
 **Data sources**
-- `sold_flagged.csv`: median price, days on market, ratio, closed sales
+- `sold_flagged.csv`: median price, days on market, ratio, closed sales,
+  mortgage rate
 - `listings_cleaned.csv`: new listings
 
 **Filter rules**
 - Medians and averages exclude Week 7 outliers (`any_outlier_flag` = False)
 - Totals (closed sales, new listings) include every record
-- The close-to-original ratio sheet also keeps only ratios between 0.5 and
-  1.5, since placeholder original list prices create extreme ratios that
-  the Week 7 flags do not cover
+- The close-to-original ratio also keeps only ratios between 0.5 and 1.5,
+  since placeholder original list prices create extreme ratios that the
+  Week 7 flags do not cover
 
-### Monthly median close price
+#### Monthly Median Close Price
 
-![Monthly median close price](images/week8_median_close_price.png)
+![Monthly median close price](images/market_median_close_price.png)
 
 Prices are lowest each winter (about $720K-$750K in January) and highest
-each spring and early summer (about $800K-$812K). Year-over-year, the
+each spring and early summer (about $800K-$812K). Year over year, the
 market is fairly flat.
 
-### Average Days on Market
+#### Average Days on Market
 
-![Average days on market](images/week9_avg_days_on_market.png)
+![Average days on market](images/market_days_on_market.png)
 
-### Average Close-to-Original-List Ratio
+Homes sell fastest in spring (about 20 days) and slowest in winter (about
+30-35 days), following the same seasonal pattern as price.
 
-![Average close-to-original-list ratio](images/week9_close_to_original_ratio.png)
+#### Average Close-to-Original-List Ratio
+
+![Average close-to-original-list ratio](images/market_price_ratio.png)
 
 Homes typically sell within about 2% of their original asking price. The
 ratio rises above 1.00 in spring (selling over asking) and dips to about
-0.98 in winter, following the same seasonal pattern as price.
+0.98 in winter.
 
-### Closed Sales
+#### Closed Sales
 
-![Closed sales](images/week9_closed_sales.png)
+![Closed sales](images/market_closed_sales.png)
 
 Counted as distinct ListingKeys: 495,144 sales. 48 records are duplicates
 of another record in the same month, so a plain count gives 495,192.
-Sales volume is strongly seasonal, lowest each January and highest in
-late spring.
+Sales range from about 10,000 in January to about 18,500 in late spring.
 
-### New Listings
+#### New Listings
 
-![New listings](images/week9_new_listings.png)
+![New listings](images/market_new_listings.png)
 
 665,393 new listings (no duplicates). Listings peak around March-April at
 about 25,000-27,000 a month and drop to about 10,500-11,000 each December.
 They peak a month or two before closed sales, as homes listed in spring
 close after escrow.
 
-### still to-do
+#### Mortgage Rates vs. Closed Sales
 
-- One market dashboard of my own design
-- Arrange sheets into dashboards and save `market_analysis.twbx`
-- `competitive_analysis.twbx` (Week 10)
-- Zip code data note: a few non-California and placeholder zip codes
-  (e.g. 00000, 00002) to handle before the zip code heat maps
+![Mortgage rates vs. closed sales](images/market_rates_vs_sales.png)
+
+Monthly 30-year fixed rates (from Week 3) above closed sales on the same
+timeline. There is no simple inverse relationship: spring 2024 had both
+the highest rates (about 7%) and the highest sales (about 18,500 in May).
+Seasonality drives sales more than rates over this period. Year over year,
+lower rates in spring 2026 (about 6.4% vs. 6.8% in spring 2025) coincided
+with a higher sales peak (about 17,700 vs. 16,000).
