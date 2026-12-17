@@ -627,7 +627,7 @@ the same in both datasets because the price ratio does not change.
 
 Because of this, both datasets are kept. The filtered dataset suits
 typical-home medians, while the full flagged dataset suits totals such as sales
-counts and volume. A wider cutoff (3 × IQR) would flag only extreme values
+counts and volume. A wider cutoff (3 * IQR) would flag only extreme values
 and is an option if a less strict filter is needed.
 
 ## Weeks 8-10: Tableau Dashboards
@@ -643,11 +643,11 @@ filterable by city, county, zip code, and property subtype.
 - `listings_cleaned.csv`: new listings
 
 **Filter rules**
-- Medians and averages exclude Week 7 outliers (`any_outlier_flag` = False)
-- Totals (closed sales, new listings) include every record
+- Medians and averages exclude Week 7 outliers (`any_outlier_flag` = False).
+- Totals (closed sales, new listings) include every record.
 - The close-to-original ratio also keeps only ratios between 0.5 and 1.5,
   since placeholder original list prices create extreme ratios that the
-  Week 7 flags do not cover
+  Week 7 flags do not cover.
 
 #### Monthly Median Close Price
 
@@ -699,3 +699,69 @@ the highest rates (about 7%) and the highest sales (about 18,500 in May).
 Seasonality drives sales more than rates over this period. Year over year,
 lower rates in spring 2026 (about 6.4% vs. 6.8% in spring 2025) coincided
 with a higher sales peak (about 17,700 vs. 16,000).
+
+### competitive_analysis.twbx
+
+Five dashboards covering January 2024 - September 2026, using
+`sold_flagged.csv`. All are filterable by city, county, zipcode, and
+property subtype (zipcode maps also filterable by month).
+
+**Filter rules**
+- Sales volume = sum of ClosePrice
+  units = distinct count of ListingKey
+- Sales with a price ratio (ClosePrice/ListPrice) outside 0.5-1.5 are
+  excluded from the agent and office rankings. Without this rule, the top
+  of the agent ranking was led by agents with only a handful of sales and
+  close to $1 billion in volume, caused by mistyped close prices.
+- Viewer filters are context filters, so the top 100 is calculated within
+  the selected area rather than statewide.
+- The median price map excludes Week 7 outliers and the homes sold map
+  includes every record.
+- Maps keep only California zip codes (900-961) and remove placeholder
+  codes such as 00000.
+
+#### Top 100 Listing Agents
+
+![Top 100 listing agents](images/competitive_top_agents.png)
+
+The top agent has about $1.13 billion in volume from about 980 sales. The
+ranking includes two kinds of agents: high-volume agents with hundreds of
+sales, and luxury agents with relatively few sales at very high prices.
+
+#### Top 100 Listing Offices
+
+![Top 100 listing offices](images/competitive_top_offices.png)
+
+Compass leads with about $64 billion from about 35,000 sales, nearly double
+Coldwell Banker Realty in second (about $35 billion, about 22,000 sales).
+
+Data note: some brokerages appear under more than one spelling (e.g.,
+Compass and COMPASS), so their totals are split across entries.
+
+#### Median Close Price by Zipcode
+
+![Median close price by zip code](images/competitive_median_price_by_zip.png)
+
+1,520 zip codes, with medians from about $50,000 to $2.2 million. Prices
+are highest around the Bay Area and along the Los Angeles and Orange
+County coast, and lower inland.
+
+#### Homes Sold by Zipcode
+
+![Homes sold by zip code](images/competitive_homes_sold_by_zip.png)
+
+1,567 zip codes, with 1 to 3,075 homes sold each. 492,032 of 495,144
+sales (99.4%) are mapped; the rest have placeholder, out-of-state, or
+missing zip codes. Sales volume is highest inland (Inland Empire,
+Coachella Valley, Central Valley), the opposite of the price map: the most
+expensive areas are not where the most homes sell.
+
+#### Agent Volume vs. Sales
+
+![Agent volume vs. sales](images/competitive_agent_volume_vs_sales.png)
+
+Each dot is one of the top 100 agents, with sales count across and sales
+volume up. Most cluster at 50-200 sales and $200-400 million. Luxury agents
+sit toward the top-left (few sales/high volume) and high-volume agents
+toward the right (850-1150 sales). The steeper the line from the origin
+to a dot, the higher that agent's average sale price.
